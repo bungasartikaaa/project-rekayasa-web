@@ -1,19 +1,9 @@
-mahasiswa.blade.php                                                               <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Mahasiswa</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-light d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-dark bg-primary shadow-sm mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="#">Profile Mahasiswa UNPAM</a>
-        </div>
-    </nav>
-    
-    <div class="container flex-grow-1">
+@extends('layouts.app')
+
+@section('title', 'Profile')
+
+@section('content')
+    <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <div class="card shadow-sm border-0">
@@ -44,11 +34,4 @@ mahasiswa.blade.php                                                             
             </div>
         </div>
     </div>
-
-    <footer class="bg-white border-top py-3 mt-5">
-        <div class="container text-center">
-            <span class="text-muted">&copy; 2024 Profile Mahasiswa UNPAM. All rights reserved.</span>
-        </div>
-    </footer>
-</body>
-</html>
+@endsection

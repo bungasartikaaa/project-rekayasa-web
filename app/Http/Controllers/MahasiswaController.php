@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class MahasiswaController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $mahasiswa = [
             'nim' => '251011701234',
