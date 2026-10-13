@@ -17,6 +17,9 @@
             <li class="nav-item">
                 <a href="{{ url('/about') }}" class="nav-link text-white">About</a>
             </li>
+            <li class="nav-item">
+                <a href="{{ url('/admin') }}" class="nav-link text-white">Admin</a>
+            </li>
         </ul>
     </div>
 </nav>
