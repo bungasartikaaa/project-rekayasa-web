@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('projects', function (Blueprint $table) {
+        Schema::create('eco_products', function (Blueprint $table) {
             $table->id();
-            $table->string('title')->nullable();
-            $table->text('description')->nullable();
-            $table->string('teknologi')->nullable();
-            $table->text('image')->nullable();
-            $table->string('status')->default('selesai');
+            $table->string('name');
+            $table->string('material');
+            $table->decimal('price', 12, 2);
+            $table->decimal('eco_rating', 3, 1);
+            $table->string('image');
+            $table->text('description');
             $table->timestamps();
         });
     }
@@ -27,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('projects');
+        Schema::dropIfExists('eco_products');
     }
 };
