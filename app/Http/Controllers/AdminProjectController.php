@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\RedirectResponse;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -17,7 +18,7 @@ class AdminProjectController extends Controller
     {
         $projects = Project::orderBy('id')->get();
 
-        return view('admin.index', compact('projects'));
+        return view('admin.projects.index', compact('projects'));
     }
 
     /**
@@ -97,6 +98,26 @@ class AdminProjectController extends Controller
         return redirect()
             ->route('admin.projects.index')
             ->with('success', 'Project berhasil dihapus.');
+    }
+
+    public function exportPdf()
+    {
+        $projects = Project::all();
+
+        $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream('laporan-projects.pdf');
+    }
+
+    public function exportPdfById($id)
+    {
+        $project = Project::findOrFail($id);
+
+        $pdf = Pdf::loadView('admin.projects.pdf_single', compact('project'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->stream('project_' . $project->id . '.pdf');
     }
 
     /**
