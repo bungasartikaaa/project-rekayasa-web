@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -42,21 +45,21 @@ class LoginController extends Controller
     }
 
     public function logout(Request $request)
-    {
-        if (Auth::check()) {
-            /** @var User $user */
-            $user = Auth::user();
-            $user->tokens()->where('name', 'web_admin_token')->delete();
-        }
-
-        guard('web')->logout();
-
-        $request->session()->flush();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()->route('login');
+{
+    if (Auth::check()) {
+        /** @var User $user */
+        $user = Auth::user();
+        $user->tokens()->where('name', 'web_admin_token')->delete();
     }
+
+    Auth::guard('web')->logout();
+
+    $request->session()->flush();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('login');
+}
 
     public function register()
     {
